@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d14">
+  <title>VOIDRUN — Pod Racing League</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Pod racing game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Voidrun home"><span class="brand-mark">V</span><span>VOID<span class="brand-light">RUN</span></span></a>
+      <div class="season">OUTER RIM CIRCUIT <i></i> SEASON 07</div>
+      <div class="sound-control"><span class="live-dot"></span><span>LIVE FEED</span><button id="sound-toggle" aria-label="Toggle sound">♫</button></div>
+    </header>
+    <section class="screen select-screen" id="select-screen">
+      <div class="hero-copy"><div class="eyebrow"><span>01</span> / PILOT REGISTRATION</div><h1>OWN THE<br><em>AFTERBURN.</em></h1><p>Five pilots. One unforgiving circuit.<br>Pick your machine. Make your name.</p></div>
+      <div class="selection-panel">
+        <div class="panel-heading"><div><span class="section-kicker">YOUR MACHINE</span><h2>Choose your pod<span class="period">.</span></h2></div><span class="fleet-count">01 <b>/</b> 04</span></div>
+        <div class="pod-grid" id="pod-grid"></div>
+        <div class="selection-footer"><div class="pilot-tag"><span class="pilot-avatar">P</span><span><small>REGISTERED PILOT</small><b>ROOKIE <i>07</i></b></span></div><button class="start-button" id="start-button"><span>ENTER THE GRID</span><b>↗</b></button></div>
+      </div>
+      <div class="bottom-note"><span>NO ASSISTS. NO MERCY.</span><span>EST. 2249 <i>·</i> KESTREL SYSTEM</span></div>
+    </section>
+    <section class="screen race-screen hidden" id="race-screen" aria-live="polite">
+      <div class="race-hud-top">
+        <div class="race-ident"><span class="hud-icon">V</span><div><small>KESTREL RUN</small><b>THE DUSTLINE</b></div></div>
+        <div class="lap-display"><small>LAP</small><strong id="lap-value">01<span> / 03</span></strong><div class="lap-track"><i id="lap-progress"></i></div></div>
+        <div class="position-display"><strong id="position-value">05<span>TH</span></strong><small>POSITION</small></div>
+      </div>
+      <div class="race-hud-bottom">
+        <div class="speed-wrap"><div class="speed-number"><strong id="speed-value">000</strong><span>KM/H</span></div><div class="speed-meter"><i id="speed-meter"></i></div><div class="speed-caption">VELOCITY <span>▸</span></div></div>
+        <div class="race-center-message" id="race-message"><span>HOLD YOUR LINE</span><small>STAY IN THE SLIPSTREAM</small></div>
+        <div class="boost-wrap"><div class="boost-head"><span>AFTERBURN</span><b id="boost-value">100%</b></div><div class="boost-meter"><i id="boost-meter"></i></div><div class="boost-caption"><kbd>SPACE</kbd> TO IGNITE</div></div>
+      </div>
+      <div class="race-controls"><span><kbd>←</kbd><kbd>→</kbd> STEER</span><span><kbd>↑</kbd> THROTTLE</span><span><kbd>SPACE</kbd> BOOST</span></div>
+      <div class="touch-controls"><button data-control="left" aria-label="Steer left">←</button><button data-control="right" aria-label="Steer right">→</button><button class="touch-boost" data-control="boost">BOOST</button></div>
+      <div class="countdown hidden" id="countdown">3</div>
+    </section>
+    <section class="screen result-screen hidden" id="result-screen">
+      <div class="result-card"><div class="eyebrow"><span>RACE COMPLETE</span> / KESTREL SYSTEM</div><div class="result-place" id="result-place">01<span>ST</span></div><h2 id="result-title">THE CIRCUIT<br><em>IS YOURS.</em></h2><p id="result-copy">A clean run through the Dustline.</p><div class="result-stats"><div><small>FINAL TIME</small><b id="final-time">00:00.00</b></div><div><small>TOP SPEED</small><b id="top-speed">000 <i>KM/H</i></b></div><div><small>POD</small><b id="result-pod">ION / 04</b></div></div><button class="start-button replay-button" id="replay-button"><span>RACE AGAIN</span><b>↻</b></button></div>
+    </section>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
